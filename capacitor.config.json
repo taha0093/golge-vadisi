@@ -1,0 +1,11 @@
+{
+  "appId": "com.golgevadisi.game",
+  "appName": "GÃ¶lge Vadisi",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#070913"
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

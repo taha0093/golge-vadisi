@@ -1,0 +1,2 @@
+# Gizlilik PolitikasÄ± â€” GÃ¶lge Vadisi
+GÃ¶lge Vadisi tamamen Ã§evrimdÄ±ÅŸÄ± Ã§alÄ±ÅŸÄ±r ve reklam, analiz veya Ã¼Ã§Ã¼ncÃ¼ taraf takip aracÄ± iÃ§ermez. KiÅŸisel veri toplamaz veya paylaÅŸmaz. YalnÄ±zca skor ve ayarlar cihazÄ±nÄ±zÄ±n yerel depolamasÄ±nda tutulur.
