@@ -1,0 +1,54 @@
+name: Build Uptodown Release APK
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Depoyu Cek
+        uses: actions/checkout@v4
+
+      - name: Node.js Kur
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Java 17 Kur
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Android Projesi Olustur
+        run: |
+          npm install
+          npx cap add android
+          node -e 'const fs=require("fs"),m="android/app/src/main/AndroidManifest.xml";let s=fs.readFileSync(m,"utf8");if(!s.includes("screenOrientation"))fs.writeFileSync(m,s.replace("android:name=\".MainActivity\"","android:name=\".MainActivity\" android:screenOrientation=\"sensorLandscape\""));'
+          node -e 'const fs=require("fs"),g="android/app/build.gradle";let s=fs.readFileSync(g,"utf8").replace(/versionCode\s+\d+/,"versionCode 2").replace(/versionName\s+\"[^\"]+\"/,"versionName \"2.0.0\"");fs.writeFileSync(g,s);'
+          npx cap sync android
+
+      - name: Release APK Derle
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleRelease
+
+      - name: APK Imzala
+        run: |
+          keytool -genkeypair -v -keystore release.jks -alias golgevadisi -keyalg RSA -keysize 2048 -validity 10000 -storepass GolgeVadisi2026 -keypass GolgeVadisi2026 -dname "CN=GolgeVadisi, O=Indie, C=TR"
+          BUILD_TOOLS=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
+          "$BUILD_TOOLS/zipalign" -v -p 4 android/app/build/outputs/apk/release/app-release-unsigned.apk aligned.apk
+          "$BUILD_TOOLS/apksigner" sign --ks release.jks --ks-pass pass:GolgeVadisi2026 --key-pass pass:GolgeVadisi2026 --out golge-vadisi-v2.apk aligned.apk
+          "$BUILD_TOOLS/apksigner" verify golge-vadisi-v2.apk
+
+      - name: Imzali APK Yukle
+        uses: actions/upload-artifact@v4
+        with:
+          name: golge-vadisi-uptodown-apk
+          path: |
+            golge-vadisi-v2.apk
+            release.jks
