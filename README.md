@@ -1,1 +1,0 @@
-# golge-vadisi
